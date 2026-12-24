@@ -31,8 +31,8 @@ tomlify.exe jsonify <content.toml> [content.json]
 Чтобы собрать инструмент на своём ПК, используйте готовый скрипт `build.py`. Скрипт, главный файл и папка `modules` должны находиться вместе:
 - `build.py`
 - tomlify.py
-- `modules/json_to_toml.py`
-- `modules/toml_to_json.py`
+- `modules/tomli_fry.py`
+- `modules/csvify.py`
 
 Скрипт сборки использует PyInstaller и включает оба модуля преобразования в исполняемый файл. После сборки готовый `tomlify.exe` помещается в корневую папку проекта, а временные файлы удаляются.
 

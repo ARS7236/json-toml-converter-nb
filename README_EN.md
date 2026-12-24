@@ -42,10 +42,8 @@ For help, use `tomlify.exe --help <command>`, where command is `tomlify`, `jsoni
 To build the tool on your PC, use the included `build.py` script. Keep the script, the entry point, and the `modules` folder together:
 - `build.py`
 - tomlify.py
-- `modules/json_to_toml.py`
-- `modules/toml_to_json.py`
-- `modules/csv_to_json.py`
-- `modules/json_to_csv.py`
+- `modules/tomli_fry.py`
+- `modules/csvify.py`
 
 The build script uses PyInstaller and includes all converter modules in the executable. It places the finished `tomlify.exe` in the project root and removes temporary build files.
 

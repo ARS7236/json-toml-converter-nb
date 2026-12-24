@@ -4,8 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from modules.csv_to_json import CSVToJSONConverter
-from modules.json_to_csv import JSONToCSVConverter
+from modules.csvify import CSVToJSONConverter, JSONToCSVConverter
 
 
 class CSVConverterTests(unittest.TestCase):
