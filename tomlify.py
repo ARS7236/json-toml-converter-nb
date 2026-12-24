@@ -7,6 +7,8 @@ import os
 import sys
 import modules.json_to_toml as JSONToTOMLConverter
 import modules.toml_to_json as TOMLToJSONConverter
+import modules.csv_to_json as CSVToJSONConverter
+import modules.json_to_csv as JSONToCSVConverter
 
 PROGRAM_NAME = "Tomlify"
 VERSION = "v2.5.2 - Deep Cavern[Hot Sea]"
@@ -39,6 +41,18 @@ def print_help_info_jsonify():
     print("Usage:")
     print("tomlify.exe jsonify <content.toml> [content.json]\n")
 
+def print_help_info_csv2json():
+    print_info()
+    print("Convert a CSV file with a header row to a JSON array of objects.")
+    print("Usage:")
+    print("tomlify.exe csv2json <content.csv> [content.json]\n")
+
+def print_help_info_json2csv():
+    print_info()
+    print("Convert a JSON array of objects to a CSV file.")
+    print("Usage:")
+    print("tomlify.exe json2csv <content.json> [content.csv]\n")
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print_info()
@@ -46,6 +60,10 @@ if __name__ == "__main__":
         print_help_info_tomlify()
     elif sys.argv[1] in ("-h", "--help") and ("jsonify" in sys.argv):
         print_help_info_jsonify()
+    elif sys.argv[1] in ("-h", "--help") and ("csv2json" in sys.argv):
+        print_help_info_csv2json()
+    elif sys.argv[1] in ("-h", "--help") and ("json2csv" in sys.argv):
+        print_help_info_json2csv()
     elif sys.argv[1] == "tomlify":
         if len(sys.argv) not in (3, 4):
             print_help_info_tomlify()
@@ -64,7 +82,25 @@ if __name__ == "__main__":
             output_json_path = sys.argv[3] if len(sys.argv) == 4 else f"{base_name}.json"
             converter = TOMLToJSONConverter.TOMLToJSONConverter()
             converter.convert_toml_to_json(toml_path, output_json_path)
+    elif sys.argv[1] == "csv2json":
+        if len(sys.argv) not in (3, 4):
+            print_help_info_csv2json()
+        else:
+            csv_path = sys.argv[2]
+            base_name, _ = os.path.splitext(csv_path)
+            output_json_path = sys.argv[3] if len(sys.argv) == 4 else f"{base_name}.json"
+            converter = CSVToJSONConverter.CSVToJSONConverter()
+            converter.convert_csv_to_json(csv_path, output_json_path)
+    elif sys.argv[1] == "json2csv":
+        if len(sys.argv) not in (3, 4):
+            print_help_info_json2csv()
+        else:
+            json_path = sys.argv[2]
+            base_name, _ = os.path.splitext(json_path)
+            output_csv_path = sys.argv[3] if len(sys.argv) == 4 else f"{base_name}.csv"
+            converter = JSONToCSVConverter.JSONToCSVConverter()
+            converter.convert_json_to_csv(json_path, output_csv_path)
     else:
         print_info()
-        print("Error: Invalid command. Use 'tomlify' or 'jsonify'.")
+        print("Error: Invalid command. Use 'tomlify', 'jsonify', 'csv2json', or 'json2csv'.")
         print("Use '-h' or '--help' for more information.")
