@@ -1,7 +1,7 @@
 *If you want use ENG version then use [this README](https://github.com/ARS7236/json-toml-converter-nb/blob/main/README_EN.md) file.*
 # Tomlify
 Версия 2.5.2 - Глубокая Впадина-[Горячое Море]
-# Инструмент для конвертирования JSON в TOML и TOML в JSON
+# Инструмент для конвертирования JSON в TOML, TOML в JSON, CSV в JSON и JSON в CSV
 ## Как это использовать
 - Загрузите `tomlify.exe` из раздела [releases](https://github.com/ARS7236/json-toml-converter-nb/releases/latest).
 - Поместите исполняемый файл в одну папку с файлом для преобразования или указывайте пути к файлам явно.
@@ -18,7 +18,19 @@ tomlify.exe tomlify <content.json> [content.toml]
 tomlify.exe jsonify <content.toml> [content.json]
 ```
 
-Для просмотра справки используйте `tomlify.exe --help tomlify` или `tomlify.exe --help jsonify`.
+### CSV в JSON
+CSV-файл должен содержать строку заголовков. Строки обрабатываются по одной, поэтому большие CSV-файлы не загружаются целиком в память.
+```text
+tomlify.exe csv2json <content.csv> [content.json]
+```
+
+### JSON в CSV
+JSON-файл должен содержать массив объектов.
+```text
+tomlify.exe json2csv <content.json> [content.csv]
+```
+
+Для просмотра справки используйте `tomlify.exe --help <команда>`, где команда — `tomlify`, `jsonify`, `csv2json` или `json2csv`.
 
 ## Сборка
 Чтобы собрать инструмент на своём ПК, используйте готовый скрипт `build.py`. Скрипт, главный файл и папка `modules` должны находиться вместе:
