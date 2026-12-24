@@ -5,10 +5,8 @@
 
 import os
 import sys
-import modules.json_to_toml as JSONToTOMLConverter
-import modules.toml_to_json as TOMLToJSONConverter
-import modules.csv_to_json as CSVToJSONConverter
-import modules.json_to_csv as JSONToCSVConverter
+from modules.csvify import CSVToJSONConverter, JSONToCSVConverter
+from modules.tomli_fry import JSONToTOMLConverter, TOMLToJSONConverter
 
 PROGRAM_NAME = "Tomlify"
 VERSION = "v2.5.2 - Deep Cavern[Hot Sea]"
